@@ -38,19 +38,20 @@ test('extracts output text from response shapes', () => {
   }), 'hello\nworld');
 });
 
-test('OpenAI responses client defaults to gpt-6.3-astra', async () => {
+test('OpenAI responses client defaults to gpt-6-luna', async () => {
   const previousFetch = globalThis.fetch;
   globalThis.fetch = async (_url, init) => {
     assert.equal(init.headers.Authorization, 'Bearer sk-test');
     const body = JSON.parse(String(init.body));
-    assert.equal(body.model, 'gpt-6.3-astra');
+    assert.equal(body.model, 'gpt-6-luna');
+    assert.equal(body.reasoning.effort, 'medium');
     assert.equal(body.store, false);
     return new Response(JSON.stringify({ output_text: 'hi' }), { status: 200 });
   };
 
   try {
-    const client = new OpenAIResponsesClient({ apiKey: 'sk-test', configPath: path.join(os.tmpdir(), 'missing-wiolett-auth-config.json') });
-    const response = await client.createTextResponse({ input: 'say hi' });
+    const client = new OpenAIResponsesClient({ role: 'gate', apiKey: 'sk-test', configPath: path.join(os.tmpdir(), 'missing-wiolett-auth-config.json') });
+    const response = await client.createTextResponse({ input: 'say hi', reasoning: { effort: 'low' } });
     assert.equal(response.outputText, 'hi');
   } finally {
     globalThis.fetch = previousFetch;

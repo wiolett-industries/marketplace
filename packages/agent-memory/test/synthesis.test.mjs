@@ -6,8 +6,8 @@ describe('multi-memory synthesis and recap', () => {
 
   test('query synthesis receives the original query and multiple ranked memories', () => {
     const input = JSON.parse(result.responseRequest.input);
-    expect(result.responseRequest.model).toBe('gpt-6.3-astra');
-    expect(result.responseRequest.reasoning).toEqual({ effort: 'medium' });
+    expect(result.responseRequest.model).toBe('gpt-6-luna');
+    expect(result.responseRequest.reasoning).toEqual({ effort: 'high' });
     expect(input.query).toBe('deploy health release');
     expect(input.memories.map((item) => item.memory.id)).toEqual(
       expect.arrayContaining([result.ids.first, result.ids.second]),

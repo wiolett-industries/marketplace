@@ -101,6 +101,9 @@ export function resolveOpenAIProviderConfig(options: OpenAIProviderConfigOptions
     ?? (role !== 'embeddings' ? route?.model : undefined)
     ?? provider?.defaults?.models?.text
     ?? readString(legacy?.responseModel);
+  const reasoningEffort = routeReasoningEffort ?? ((model ?? DEFAULT_RESPONSE_MODEL) === DEFAULT_RESPONSE_MODEL
+    ? (role === 'gate' ? 'medium' : 'high')
+    : undefined);
   const embeddingModel = options.embeddingModel
     ?? (role === 'embeddings' ? route?.model : undefined)
     ?? provider?.defaults?.models?.embeddings
@@ -121,7 +124,7 @@ export function resolveOpenAIProviderConfig(options: OpenAIProviderConfigOptions
     providerId,
     baseUrl: options.baseUrl ?? provider?.base_url ?? resolveLegacyBaseUrl(legacy),
     ...(model ? { model } : {}),
-    ...(role !== 'embeddings' && routeReasoningEffort ? { reasoningEffort: routeReasoningEffort } : {}),
+    ...(role !== 'embeddings' && reasoningEffort ? { reasoningEffort } : {}),
     ...(embeddingModel ? { embeddingModel } : {}),
     ...(headers ? { headers } : {}),
     textApi,
