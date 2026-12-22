@@ -20,7 +20,7 @@ A skill trigger never implies an artifact, subagent, plan, or verification step 
 
 ## Start Or Resume
 
-Read the request and cheap repository facts; run a local `intent-gate` for non-trivial work. After compaction or when `.workflow/` exists, call `workflow_status` once and resume only an active run. Select one primary path and profile, then load only its current phase. Read this router once per task; same-task follow-ups do not restart routing.
+Read the request and cheap repository facts; run a local `intent-gate` for non-trivial work. After compaction or when `.workflow/` exists, call `workflow_status` once and resume only an active run. Select one primary path and profile, then load only its current phase. Reuse the selected route on follow-ups unless the user changes scope.
 
 ## Context Discipline
 

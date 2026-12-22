@@ -22,19 +22,19 @@ function createUi() {
 }
 
 function supportedModels() {
-  return { models: [{ slug: 'gpt-5.6-terra', supported_in_api: true, supported_reasoning_levels: [{ effort: 'high' }] }] };
+  return { models: [{ slug: 'gpt-6.3-astra', supported_in_api: true, supported_reasoning_levels: [{ effort: 'high' }] }] };
 }
 
 describe('Codex-backed memory consolidation', () => {
-  test('requires the exact visible Terra model and high reasoning level', () => {
+  test('requires the exact visible Astra model and high reasoning level', () => {
     expect(hasRequiredCodexModel({
-      models: [{ slug: 'gpt-5.6-terra', supported_in_api: true, supported_reasoning_levels: [{ effort: 'high' }] }],
+      models: [{ slug: 'gpt-6.3-astra', supported_in_api: true, supported_reasoning_levels: [{ effort: 'high' }] }],
     })).toBe(true);
     expect(hasRequiredCodexModel({
-      models: [{ slug: 'gpt-5.6-terra', supported_in_api: true, supported_reasoning_levels: [{ effort: 'medium' }] }],
+      models: [{ slug: 'gpt-6.3-astra', supported_in_api: true, supported_reasoning_levels: [{ effort: 'medium' }] }],
     })).toBe(false);
     expect(hasRequiredCodexModel({
-      models: [{ slug: 'gpt-5.6-terra', supported_in_api: false, supported_reasoning_levels: [{ effort: 'high' }] }],
+      models: [{ slug: 'gpt-6.3-astra', supported_in_api: false, supported_reasoning_levels: [{ effort: 'high' }] }],
     })).toBe(false);
   });
 

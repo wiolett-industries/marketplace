@@ -250,7 +250,7 @@ shows a 30-day token/cost summary grouped by provider and model plus a compact
 its response; Agent Memory does not guess prices from a model name.
 
 Consolidation is shown only when the local `codex` executable advertises
-`gpt-5.6-terra` with `high` reasoning through `codex debug models`, and an
+`gpt-6.3-astra` with `high` reasoning through `codex debug models`, and an
 initialized project or global memory scope has not been reconciled in the last
 24 hours. It asks for scope when both are eligible, then asks for a full
 maintenance confirmation. A confirmed run consolidates and, when evidence

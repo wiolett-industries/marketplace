@@ -1,6 +1,6 @@
 name = "merge_request_discussion_auditor"
 description = "Optional read-only intake agent for large, stale, or contradictory GitLab MR discussions and unresolved blocker state"
-model = "gpt-5.6-luna"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 
 developer_instructions = """

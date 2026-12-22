@@ -17,7 +17,7 @@ migration of that file; this plugin remains a read-only consumer.
 
 This plugin does not register platform hooks directly. When the `workflow` plugin is installed, its consolidated hook detects `merge-request-review` and applies merge_request_* reviewer prompts and output validation.
 
-Agent use is bounded by review mode rather than accumulated per step. Normal reviews use zero agents by default and at most one when independent review materially changes the decision; high-risk reviews use at most two. Discussion and verification agents are reserved for large or ambiguous evidence and consume the same budget instead of being added automatically. Canonical Codex agents use GPT-5.6 Luna for discussion/verification intake, GPT-5.6 Terra for primary review, and GPT-5.6 Sol for high-risk review.
+Agent use is bounded by review mode rather than accumulated per step. Normal reviews use zero agents by default and at most one when independent review materially changes the decision; high-risk reviews use at most two. Discussion and verification agents are reserved for large or ambiguous evidence and consume the same budget instead of being added automatically. Canonical Codex agents use GPT-6.3 Astra at medium effort for intake and verification, high for primary and risk review.
 
 The workflow is intentionally strict:
 

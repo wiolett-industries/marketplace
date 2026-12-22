@@ -835,29 +835,29 @@ test('shared workflow agent output contracts keep routing fields', () => {
   assert.match(claudeFixTriage, /agent_role: workflow_implementer \| workflow_implementer_standard \| workflow_implementer_complex \| main/);
 });
 
-test('canonical Codex agents use the requested GPT-5.6 role routing', () => {
+test('canonical Codex agents use the GPT-6.3 Astra role routing', () => {
   const expected = {
-    workflow_fix_triage: ['gpt-5.6-luna', 'medium'],
-    workflow_implementer: ['gpt-5.6-luna', 'high'],
-    workflow_combined_reviewer: ['gpt-5.6-luna', 'max'],
-    workflow_explorer: ['gpt-5.6-luna', 'high'],
-    workflow_implementer_standard: ['gpt-5.6-luna', 'max'],
-    workflow_plan_overall_reviewer: ['gpt-5.6-terra', 'medium'],
-    workflow_overall_reviewer: ['gpt-5.6-terra', 'medium'],
-    workflow_scope_compliance_reviewer: ['gpt-5.6-terra', 'medium'],
-    workflow_audit_prompt_writer: ['gpt-5.6-luna', 'max'],
-    workflow_audit_sanity_reviewer: ['gpt-5.6-terra', 'medium'],
-    workflow_sanity_reviewer: ['gpt-5.6-terra', 'high'],
-    workflow_plan_sanity_reviewer: ['gpt-5.6-terra', 'high'],
-    workflow_audit_reviewer: ['gpt-5.6-terra', 'high'],
-    workflow_master_auditor: ['gpt-5.6-terra', 'high'],
-    workflow_intent_reviewer: ['gpt-5.6-sol', 'high'],
-    workflow_implementer_complex: ['gpt-5.6-terra', 'high'],
-    workflow_risk_reviewer: ['gpt-5.6-sol', 'high'],
-    merge_request_discussion_auditor: ['gpt-5.6-luna', 'medium'],
-    merge_request_verification_reviewer: ['gpt-5.6-luna', 'medium'],
-    merge_request_primary_reviewer: ['gpt-5.6-terra', 'high'],
-    merge_request_risk_reviewer: ['gpt-5.6-sol', 'high'],
+    workflow_fix_triage: ['gpt-6.3-astra', 'medium'],
+    workflow_implementer: ['gpt-6.3-astra', 'medium'],
+    workflow_combined_reviewer: ['gpt-6.3-astra', 'high'],
+    workflow_explorer: ['gpt-6.3-astra', 'medium'],
+    workflow_implementer_standard: ['gpt-6.3-astra', 'medium'],
+    workflow_plan_overall_reviewer: ['gpt-6.3-astra', 'medium'],
+    workflow_overall_reviewer: ['gpt-6.3-astra', 'medium'],
+    workflow_scope_compliance_reviewer: ['gpt-6.3-astra', 'medium'],
+    workflow_audit_prompt_writer: ['gpt-6.3-astra', 'medium'],
+    workflow_audit_sanity_reviewer: ['gpt-6.3-astra', 'high'],
+    workflow_sanity_reviewer: ['gpt-6.3-astra', 'high'],
+    workflow_plan_sanity_reviewer: ['gpt-6.3-astra', 'high'],
+    workflow_audit_reviewer: ['gpt-6.3-astra', 'high'],
+    workflow_master_auditor: ['gpt-6.3-astra', 'high'],
+    workflow_intent_reviewer: ['gpt-6.3-astra', 'medium'],
+    workflow_implementer_complex: ['gpt-6.3-astra', 'high'],
+    workflow_risk_reviewer: ['gpt-6.3-astra', 'high'],
+    merge_request_discussion_auditor: ['gpt-6.3-astra', 'medium'],
+    merge_request_verification_reviewer: ['gpt-6.3-astra', 'medium'],
+    merge_request_primary_reviewer: ['gpt-6.3-astra', 'high'],
+    merge_request_risk_reviewer: ['gpt-6.3-astra', 'high'],
   };
 
   for (const [name, [model, effort]] of Object.entries(expected)) {

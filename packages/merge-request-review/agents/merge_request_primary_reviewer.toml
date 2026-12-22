@@ -1,6 +1,6 @@
 name = "merge_request_primary_reviewer"
 description = "Primary GitLab merge request reviewer for task fit, correctness, regression risk, scope compliance, and verification quality"
-model = "gpt-5.6-terra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 
 developer_instructions = """

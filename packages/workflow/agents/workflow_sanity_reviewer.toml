@@ -1,6 +1,6 @@
 name = "workflow_sanity_reviewer"
 description = "Optional primary reviewer for completed changes when integration breakage, unsafe assumptions, or contradictory verification creates a concrete review trigger."
-model = "gpt-5.6-terra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 nickname_candidates = ["Sanity Review", "Breakage Check", "Risk Check"]

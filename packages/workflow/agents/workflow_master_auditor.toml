@@ -1,6 +1,6 @@
 name = "workflow_master_auditor"
 description = "Compile substantial deep/exhaustive multi-review audits into master-audit.md, findings.json, and planning-input.md when synthesis justifies another agent."
-model = "gpt-5.6-terra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 nickname_candidates = ["Master Auditor", "Audit Compiler", "Findings Lead"]

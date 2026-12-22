@@ -11,7 +11,7 @@ Agent Memory is the MCP-backed durable memory system. It is separate from the ho
 
 At conversation start, after compaction, or before non-trivial repository work, decide whether durable knowledge can change the answer or execution path. Do not wait for the user to explicitly ask for memory.
 
-- For non-trivial repository work, run one memory read after the repo root is known whenever prior decisions, conventions, failures, setup, architecture, or user preferences could affect the result.
+- Reuse a relevant read from this task. Otherwise read once when prior decisions or preferences could change the result.
 - Use `memory_recap` when the task needs broad recovery across several memories; use `memory_query` for a focused question; use `memory_recall` only with a non-empty `memory_id` already returned by query/list/recap or named explicitly by the user. Never use `memory_recall` as the first semantic search or startup recall.
 - Query `global` only when a cross-project user preference or stable work habit could matter.
 - Skip the MCP read only for self-contained facts, trivial formatting, translation, or work whose outcome cannot reasonably depend on durable context.

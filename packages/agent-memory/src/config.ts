@@ -4,7 +4,7 @@ import path from 'node:path';
 import { parseDocument, stringify } from 'yaml';
 import * as z from 'zod/v4';
 
-export const DEFAULT_RESPONSE_MODEL = 'gpt-5.6-luna';
+export const DEFAULT_RESPONSE_MODEL = 'gpt-6.3-astra';
 export const DEFAULT_EMBEDDING_MODEL = 'text-embedding-3-small';
 export const DEFAULT_OPENAI_ENDPOINT = 'https://api.openai.com/v1';
 

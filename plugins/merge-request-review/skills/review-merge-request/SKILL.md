@@ -1,6 +1,6 @@
 ---
 name: review-merge-request
-description: Use for an actual ready, non-draft GitLab merge request review, re-review, or approval decision when current discussions, diff, CI, scope, findings, and approval state must be checked. Do not trigger for casual MR discussion, draft/WIP work, GitHub PRs, or local code review.
+description: Review or re-review a ready GitLab merge request and assess approval readiness. Do not trigger for casual MR discussion, draft/WIP work, GitHub PRs, or local code review.
 ---
 
 # Review Merge Request

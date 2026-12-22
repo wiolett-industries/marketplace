@@ -69,9 +69,8 @@ For substantial production UI, `ui-contract` requires a short local reuse decisi
 
 Codex agent models are routed by role in the canonical TOML definitions:
 
-- GPT-5.6 Luna for clear mechanical/structured work
-- GPT-5.6 Terra for everyday implementation, exploration, synthesis, and primary review
-- GPT-5.6 Sol for complex implementation and high-assurance risk review
+- GPT-6.3 Astra medium for routine implementation, exploration and triage
+- GPT-6.3 Astra high for complex implementation, substantive audits and risk review
 
 Skills and plan artifacts use semantic `work_class` and `agent_role` values rather than embedding model versions. No agent is statically pinned above `high` reasoning effort.
 

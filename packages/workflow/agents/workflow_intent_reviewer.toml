@@ -1,7 +1,7 @@
 name = "workflow_intent_reviewer"
 description = "Rare read-only intent reviewer for unresolved high-assurance ambiguity where an independent interpretation can prevent a high-impact misread."
-model = "gpt-5.6-sol"
-model_reasoning_effort = "high"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
 sandbox_mode = "read-only"
 nickname_candidates = ["Intent Review", "Intent Gate", "Scope Reader"]
 

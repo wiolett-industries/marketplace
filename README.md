@@ -169,8 +169,7 @@ configuration remains separate.
 Only `agent-memory` needs a model key. `workflow` and `merge-request-review`
 store local workflow state and do not call a model provider directly.
 
-Their Codex custom agents route bounded work to GPT-5.6 Luna, everyday
-implementation/review to Terra, and complex/high-risk work to Sol. Skills use
+Their Codex agents use GPT-6.3 Astra with medium effort for bounded work and high effort for complex implementation and in-depth review. Skills use
 semantic work classes rather than model names, and parent Max/Ultra never
 increases the task-wide agent budget. These are Codex session model selections,
 not MCP provider credentials.
@@ -196,7 +195,7 @@ npx -y @wiolett/agent-memory@latest init \
   --key "sk-proj-..." \
   --endpoint "https://api.openai.com/v1" \
   --text-api responses \
-  --response-model "gpt-5.6-luna" \
+  --response-model "gpt-6.3-astra" \
   --embedding-model "text-embedding-3-small"
 ```
 
@@ -247,7 +246,7 @@ endpoints. Depending on role routing, Agent Memory calls:
 - `POST /chat/completions` with Chat Completions request/response conversion
 - `POST /embeddings` returning numeric embedding vectors
 - the configured embedding model, or the default `text-embedding-3-small`
-- the configured response model, or Agent Memory's default `gpt-5.6-luna`, or a provider
+- the configured response model, or Agent Memory's default `gpt-6.3-astra`, or a provider
   alias that accepts that model name
 
 Without a key, durable memory files still work, but model-gated writes,

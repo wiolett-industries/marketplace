@@ -1,6 +1,6 @@
 name = "workflow_overall_reviewer"
 description = "Optional single primary reviewer for standard or assurance finalization when independent overall/code-quality review is justified."
-model = "gpt-5.6-terra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 sandbox_mode = "read-only"
 nickname_candidates = ["Overall Review", "Code Quality", "Review Lead"]

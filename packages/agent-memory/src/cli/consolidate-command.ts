@@ -5,7 +5,7 @@ import { getReconciliationStatus, recordReconciliation, type ReconciliationRepor
 import type { ConfigCliUi, ConfigOption } from './config-ui.js';
 
 const RECENT_RECONCILIATION_MS = 24 * 60 * 60 * 1000;
-const CODEX_MODEL = 'gpt-5.6-terra';
+const CODEX_MODEL = 'gpt-6.3-astra';
 const CODEX_REASONING = 'high';
 
 export interface ConsolidationScopeOption {

@@ -1,6 +1,6 @@
 name = "workflow_risk_reviewer"
 description = "Independent high-assurance reviewer for security, identity, destructive data changes, infrastructure, concurrency, public contracts, and broad blast radius."
-model = "gpt-5.6-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 nickname_candidates = ["Risk Review", "Assurance Review", "Blast Radius"]

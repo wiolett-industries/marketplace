@@ -38,12 +38,12 @@ test('extracts output text from response shapes', () => {
   }), 'hello\nworld');
 });
 
-test('OpenAI responses client defaults to gpt-5.6-luna', async () => {
+test('OpenAI responses client defaults to gpt-6.3-astra', async () => {
   const previousFetch = globalThis.fetch;
   globalThis.fetch = async (_url, init) => {
     assert.equal(init.headers.Authorization, 'Bearer sk-test');
     const body = JSON.parse(String(init.body));
-    assert.equal(body.model, 'gpt-5.6-luna');
+    assert.equal(body.model, 'gpt-6.3-astra');
     assert.equal(body.store, false);
     return new Response(JSON.stringify({ output_text: 'hi' }), { status: 200 });
   };
